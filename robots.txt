@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gleidson-desenvolvimento.github.io/pousada-praia-mar/sitemap.xml
+Sitemap: https://pousadapraiamarcaraiva.com.br/sitemap.xml

@@ -70,4 +70,4 @@ Os textos de busca ficam direto nos arquivos, não no `config.js`:
 
 **Se mudar preço, regra ou quarto**, confira também `priceRange` e `numberOfRooms` no `index.html`, as perguntas frequentes e os guias.
 
-**Ao trocar para um domínio próprio**, substitua `https://gleidson-desenvolvimento.github.io/pousada-praia-mar/` pelo endereço novo em todos os arquivos `.html`, no `sitemap.xml` e no `robots.txt`.
+**Domínio próprio:** o site está em `https://pousadapraiamarcaraiva.com.br/` (Vercel). Se o endereço mudar de novo, troque-o em todos os `.html`, no `sitemap.xml`, no `robots.txt`, no `painel.html` do painel e no `pagamentos/wrangler.toml`.
