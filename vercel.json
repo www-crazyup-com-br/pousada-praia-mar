@@ -2,41 +2,110 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pousadapraiamarcaraiva.com.br"
+        }
+      ],
+      "destination": "https://pousadapraiamarcaraiva.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pousada-praia-mar.vercel.app"
+        }
+      ],
+      "destination": "https://pousadapraiamarcaraiva.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.pousadapraiamarcaraiva.com.br" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pousadapraiamarcaraiva.com.br"
+        }
+      ],
       "destination": "https://pousadapraiamarcaraiva.com.br/:path*",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "pousada-praia-mar.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pousada-praia-mar.vercel.app"
+        }
+      ],
       "destination": "https://pousadapraiamarcaraiva.com.br/:path*",
       "permanent": true
     },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/como-chegar-a-caraiva", "destination": "/como-chegar-a-caraiva.html", "permanent": true },
-    { "source": "/trancoso-a-caraiva", "destination": "/trancoso-a-caraiva.html", "permanent": true },
-    { "source": "/o-que-fazer-em-caraiva", "destination": "/o-que-fazer-em-caraiva.html", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/como-chegar-a-caraiva",
+      "destination": "/como-chegar-a-caraiva.html",
+      "permanent": true
+    },
+    {
+      "source": "/trancoso-a-caraiva",
+      "destination": "/trancoso-a-caraiva.html",
+      "permanent": true
+    },
+    {
+      "source": "/o-que-fazer-em-caraiva",
+      "destination": "/o-que-fazer-em-caraiva.html",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/(img|video)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/favicon.ico",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }
