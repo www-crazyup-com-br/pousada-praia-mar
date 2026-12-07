@@ -10,6 +10,10 @@
   const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const waLink = (t) => `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(t)}`;
+  // foto leve (800 px, arquivo "-sm.jpg" ao lado da original) para cartões, miniaturas e galeria;
+  // a original fica para a foto ampliada. Sem a versão leve, o navegador volta para a original.
+  const fotoLeve = (src, alt, extra = "") =>
+    `<img src="${esc(String(src).replace(/\.jpe?g$/i, "-sm.jpg"))}" alt="${esc(alt)}" decoding="async" ${extra} onerror="this.onerror=null;this.src='${esc(src)}'" />`;
   const localKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const dataCurta = (k) => new Date(k + "T12:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
   // regras de cancelamento e datas especiais: aparecem só nas políticas da reserva
@@ -116,7 +120,10 @@
   toggle.addEventListener("click", () => { carregarVideo(); setPaused(!video.paused); });
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
   const iniciarVideo = () => setTimeout(() => {
-    if (navigator.connection?.saveData || toggle.getAttribute("aria-label") === "Reproduzir vídeo") return;
+    // economia de dados ou conexão lenta (2G/3G): fica a foto de capa; o botão ▶ baixa o vídeo se o hóspede quiser
+    const lenta = navigator.connection?.saveData || /(^|-)(2g|3g)$/.test(navigator.connection?.effectiveType || "");
+    if (lenta) { setPaused(true); return; }
+    if (toggle.getAttribute("aria-label") === "Reproduzir vídeo") return;
     carregarVideo();
     video.play().catch(() => {});
   }, 1500);
@@ -170,7 +177,7 @@
   $("#roomsGrid").innerHTML = C.quartos.map((q) => `
     <article class="room-card reveal">
       <div class="room-card__img">
-        <img src="${q.img}" alt="${esc(q.nome)} na Pousada Praia Mar, em Caraíva" loading="lazy" />
+        ${fotoLeve(q.img, `${q.nome} na Pousada Praia Mar, em Caraíva`, 'loading="lazy" width="800" height="600"')}
         ${q.tag ? `<span class="tag">${esc(q.tag)}</span>` : ""}
       </div>
       <div class="room-card__body">
@@ -218,7 +225,7 @@
         <div class="room-modal__gallery">
           <img id="rmMain" src="${q.galeria[0]}" alt="${esc(q.nome)}" />
           <div class="room-modal__thumbs">
-            ${q.galeria.map((g, i) => `<button class="${i ? "" : "on"}" data-rm-img="${g}" aria-label="Foto ${i + 1}"><img src="${g}" alt="" /></button>`).join("")}
+            ${q.galeria.map((g, i) => `<button class="${i ? "" : "on"}" data-rm-img="${g}" aria-label="Foto ${i + 1}">${fotoLeve(g, "")}</button>`).join("")}
           </div>
         </div>
         <div class="room-modal__info">
@@ -284,7 +291,7 @@
     const g = gal.find((x) => x.id === id) || gal[0];
     $$("button", galTabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.gal === g.id));
     galText.textContent = g.texto || "";
-    galGrid.innerHTML = g.fotos.map(([src, alt], i) => `<button class="g-slide" data-lightbox="${i}" aria-label="Ampliar foto ${i + 1} de ${g.fotos.length}: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" loading="${i < 4 ? "eager" : "lazy"}" /></button>`).join("");
+    galGrid.innerHTML = g.fotos.map(([src, alt], i) => `<button class="g-slide" data-lightbox="${i}" aria-label="Ampliar foto ${i + 1} de ${g.fotos.length}: ${esc(alt)}">${fotoLeve(src, alt, `loading="${i < 4 ? "eager" : "lazy"}" width="600" height="800"`)}</button>`).join("");
     shots = g.fotos.map(([src, alt]) => ({ src, alt }));
     galGrid.scrollLeft = 0;
     updateGal();

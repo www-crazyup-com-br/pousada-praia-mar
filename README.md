@@ -53,6 +53,18 @@ As políticas da reserva ficam em `js/app.js` (procure por “políticas”). As
 - `assets/video/caraiva-loop.mp4` — vídeo do banner (≈30 s, em loop)
 - `assets/img/quartos/` — fotos de cada quarto (álbuns da fotógrafa Alessia Beatrice)
 - `assets/img/galeria/` — jardim e sala de estar
+- `assets/fonts/` — fontes do site (Caveat, Fraunces, Outfit), servidas pelo próprio domínio
+- `vercel.json` — redirecionamentos (www e endereço .vercel.app → domínio principal) e cache
+- `404.html` — página mostrada quando o endereço não existe
+
+## Fotos
+Cada foto tem uma versão leve de 800 px ao lado, com `-sm` no nome (ex.: `baixu-1.jpg` e `baixu-1-sm.jpg`).
+Os cartões dos quartos, as miniaturas e a galeria usam a versão leve; a original aparece ao ampliar.
+- **Foto nova:** funciona mesmo sem a versão `-sm` (o site usa a original), só fica mais pesada.
+  Para o site continuar leve, salve também uma cópia com 800 px de largura e `-sm` no nome.
+- **Trocar uma foto:** use um **nome de arquivo novo**. O navegador guarda as fotos por 30 dias
+  (`vercel.json`), então quem já visitou pode continuar vendo a antiga se o nome for o mesmo.
+- Fotos com no máximo 1600 px no lado maior e JPEG de qualidade ~80 deixam o site rápido no celular.
 
 ## Vídeo do banner
 `assets/video/caraiva-loop.mp4` tem 38 s com cenas reais de Caraíva (encontro do rio com o mar, travessia, carroças, igrejinha, casinhas coloridas…), recortadas do vídeo do site de referência. As legendas que aparecem por cima estão em `js/app.js` (procure por `captions`).
@@ -64,10 +76,15 @@ As políticas da reserva ficam em `js/app.js` (procure por “políticas”). As
 
 Os textos de busca ficam direto nos arquivos, não no `config.js`:
 
-- `index.html`: título, descrição, dados estruturados (bloco `application/ld+json`), perguntas frequentes e lista de quartos sem JavaScript.
+- `index.html`: título, descrição, prévia de compartilhamento (`og:` e `twitter:`), dados estruturados
+  (bloco `application/ld+json`: site, pousada, quartos e perguntas frequentes), perguntas frequentes e lista de quartos sem JavaScript.
 - `como-chegar-a-caraiva.html`, `trancoso-a-caraiva.html` e `o-que-fazer-em-caraiva.html`: guias de viagem.
-- `sitemap.xml` e `robots.txt`.
+- `sitemap.xml` (com as fotos, para o Google Imagens), `robots.txt`, `site.webmanifest` (ícone no celular) e `favicon.ico`.
+- Prévias de compartilhamento (WhatsApp, Facebook, Google): `assets/img/og-*.jpg`, 1200 × 630 px.
+- `a814ebe99b1a38e8114e5e65c6856c01.txt`: chave do IndexNow (avisa Bing, Yandex e outros buscadores quando o site muda). Não apague.
 
-**Se mudar preço, regra ou quarto**, confira também `priceRange` e `numberOfRooms` no `index.html`, as perguntas frequentes e os guias.
+**Se mudar preço, regra ou quarto**, confira também `priceRange` e `numberOfRooms` no `index.html`, as perguntas frequentes
+(no texto da página **e** no bloco `FAQPage` dos dados estruturados) e os guias.
+**Se mudar uma página**, atualize o `lastmod` dela no `sitemap.xml`.
 
-**Domínio próprio:** o site está em `https://pousadapraiamarcaraiva.com.br/` (Vercel). Se o endereço mudar de novo, troque-o em todos os `.html`, no `sitemap.xml`, no `robots.txt`, no `painel.html` do painel e no `pagamentos/wrangler.toml`.
+**Domínio próprio:** o site está em `https://pousadapraiamarcaraiva.com.br/` (Vercel). Se o endereço mudar de novo, troque-o em todos os `.html`, no `sitemap.xml`, no `robots.txt`, no `vercel.json`, no `painel.html` do painel e no `pagamentos/wrangler.toml`.

@@ -258,7 +258,7 @@
       const badge = !free ? `<span class="badge badge--warn">Esgotado nessas datas</span>` : !cap ? `<span class="badge badge--warn">Acomoda até ${q.capacidade} pessoas</span>` : `<span class="badge">✓ Disponível · café da manhã incluso</span>`;
       return `
         <button type="button" class="pick-room ${state.quartoId === q.id ? "on" : ""}" data-room="${q.id}" ${ok ? "" : "disabled"}>
-          <img src="${q.img}" alt="${esc(q.nome)}" />
+          <img src="${q.img.replace(/\.jpe?g$/i, "-sm.jpg")}" alt="${esc(q.nome)}" decoding="async" onerror="this.onerror=null;this.src='${q.img}'" />
           <div><h4>${esc(q.nome)}</h4><p>${esc(q.resumo)}</p>${badge}</div>
           <div class="pick-room__price"><b>${brl(qq.diarias)}</b><span>${n} noite${n > 1 ? "s" : ""} · ${state.adultos} adulto${state.adultos > 1 ? "s" : ""}${state.criancas ? ` + ${state.criancas} criança${state.criancas > 1 ? "s" : ""} grátis` : ""}<br/>${rateLabel(qq)}</span></div>
         </button>`;
@@ -407,7 +407,18 @@
       if (!state.pixExpira) state.pixExpira = Date.now() + 30 * 60 * 1000;
       const payload = pixPayload(q.agora, state.codigo);
       let qr = "";
-      try {
+      // o gerador de QR Code só é baixado quando o hóspede chega no Pix direto (o site abre mais leve)
+      if (!window.qrcode) {
+        if (!document.querySelector("script[data-qrcode]")) {
+          const s = document.createElement("script");
+          s.src = "js/vendor/qrcode.js?v=20261127c";
+          s.dataset.qrcode = "";
+          s.onload = () => { if (state.step === 4 && !$("#booking").hidden) render(); };
+          s.onerror = () => { s.remove(); const el = $(".pix-qr"); if (el) el.innerHTML = "<p>QR indisponível — use o copia e cola.</p>"; };
+          document.head.appendChild(s);
+        }
+        qr = "<p>Gerando o QR Code…</p>";
+      } else try {
         const g = window.qrcode(0, "M");
         g.addData(payload);
         g.make();
@@ -897,7 +908,7 @@
     const seasons = new Set();
     for (let d = new Date(state.checkin); d < state.checkout; d = addDays(d, 1)) { const s = seasonOf(d); if (s) seasons.add(s.nome); }
     el.innerHTML = `${toggle}
-      <img class="sum-img" src="${q.room.img}" alt="" />
+      <img class="sum-img" src="${q.room.img.replace(/\.jpe?g$/i, "-sm.jpg")}" alt="" decoding="async" onerror="this.onerror=null;this.src='${q.room.img}'" />
       <p class="sum-title">${esc(q.room.nome)}</p>
       ${dates}
       <p class="muted" style="margin:0;font-size:13px">${state.adultos} adulto${state.adultos > 1 ? "s" : ""}${state.criancas ? ` · ${state.criancas} criança${state.criancas > 1 ? "s" : ""}` : ""}${seasons.size ? ` · ${[...seasons].join(", ")}` : ""}</p>

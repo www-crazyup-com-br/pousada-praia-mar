@@ -1,7 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pousadapraiamarcaraiva.com.br/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://pousadapraiamarcaraiva.com.br/como-chegar-a-caraiva.html</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://pousadapraiamarcaraiva.com.br/trancoso-a-caraiva.html</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://pousadapraiamarcaraiva.com.br/o-que-fazer-em-caraiva.html</loc><lastmod>2026-11-06</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://pousadapraiamarcaraiva.com.br/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/og-pousada-praia-mar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/aerea-rio-mar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/jardim-redes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/canoas-por-do-sol.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/chale-sala.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/quartos/maion-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/quartos/angoro-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/quartos/baixu-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/quartos/aue-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/quartos/hayo-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/quartos/hahau-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/galeria/jardim-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/galeria/jardim-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/galeria/sala-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pousadapraiamarcaraiva.com.br/como-chegar-a-caraiva.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/canoas-por-do-sol.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pousadapraiamarcaraiva.com.br/trancoso-a-caraiva.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/aerea-rio-mar.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pousadapraiamarcaraiva.com.br/o-que-fazer-em-caraiva.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <image:image><image:loc>https://pousadapraiamarcaraiva.com.br/assets/img/aerea-rio-mar.jpg</image:loc></image:image>
+  </url>
 </urlset>
