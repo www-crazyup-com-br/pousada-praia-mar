@@ -265,7 +265,8 @@ window.PM_CONFIG = {
      minPagantes = (opcional) cobrança mínima de pessoas nesse período     */
   temporadas: [
     { nome: "Réveillon", inicio: "2026-12-27", fim: "2027-01-08", preco: 1300, minNoites: 3, cancelamentoDias: 3 },
-    { nome: "Janeiro", inicio: "2027-01-09", fim: "2027-01-31", preco: 500, cancelamentoDias: 3 },
+    // Janeiro (noites de 09/01 a 03/02, saída até 04/02): R$ 400 o casal (200 por pessoa, mínimo de 2), + R$ 200 a partir da 3ª pessoa
+    { nome: "Janeiro", inicio: "2027-01-09", fim: "2027-02-03", preco: 200, minPagantes: 2, cancelamentoDias: 3 },
     // Carnaval (noites de 04 a 09/02, saída dia 10): R$ 1.000 o casal (500 por pessoa, mínimo de 2), + R$ 500 a partir da 3ª pessoa
     { nome: "Carnaval", inicio: "2027-02-04", fim: "2027-02-09", preco: 500, minPagantes: 2, minNoites: 3, cancelamentoDias: 3 },
   ],
