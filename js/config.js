@@ -275,7 +275,10 @@ window.PM_CONFIG = {
   /* Datas já ocupadas (reservas feitas por fora: Booking, Airbnb, telefone)
      { quarto: "baixu", inicio: "2026-12-27", fim: "2027-01-02" }
      "fim" = dia do check-out                                              */
-  bloqueios: [],
+  bloqueios: [
+    // Maion em reforma: fechado até segunda ordem (pedido em 08/12/2026). Para reabrir, apague esta linha.
+    { quarto: "maion", inicio: "2026-12-08", fim: "2029-01-01" },
+  ],
 
   extras: [
     { id: "transfer", nome: "Transfer aeroporto Porto Seguro ⇄ Nova Caraíva", preco: 1100, tipo: "estadia", desc: "Ida e volta, carro com motorista local (até 4 pessoas)" },
