@@ -22,7 +22,7 @@
     "mapValue" in v ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, dec(x)])) :
     null;
 
-  const O = { lista: [], atualizar };
+  const O = { lista: [], carregado: false, atualizar };
 
   /* busca as datas ocupadas; avisa o calendário com o evento "pm:ocupacao" */
   async function atualizar() {
@@ -34,11 +34,19 @@
       if (!doc) return;
       const ocupado = dec({ mapValue: { fields: doc.fields || {} } }).ocupado || [];
       const externo = ext ? dec({ mapValue: { fields: ext.fields || {} } }).bloqueios || [] : [];
-      O.lista = [...ocupado, ...externo].filter((o) => o && o.quarto && /^\d{4}-\d{2}-\d{2}$/.test(o.inicio) && /^\d{4}-\d{2}-\d{2}$/.test(o.fim));
-      document.dispatchEvent(new CustomEvent("pm:ocupacao"));
+      const lista = [...ocupado, ...externo].filter((o) => o && o.quarto && /^\d{4}-\d{2}-\d{2}$/.test(o.inicio) && /^\d{4}-\d{2}-\d{2}$/.test(o.fim));
+      const mudou = !O.carregado || JSON.stringify(lista) !== JSON.stringify(O.lista);
+      O.lista = lista;
+      O.carregado = true;
+      if (mudou) document.dispatchEvent(new CustomEvent("pm:ocupacao")); // só redesenha o calendário quando algo mudou
     } catch (e) { /* sem rede: fica com o que já tinha */ }
   }
 
   window.PMOcupacao = O;
   atualizar();
+  // Com a reserva aberta, confere de novo a cada 15 s (e ao voltar para a aba): um quarto
+  // liberado ou vendido aparece no calendário sem recarregar a página.
+  const reservaAberta = () => window.PMBooking?.isOpen?.() && document.visibilityState === "visible";
+  setInterval(() => { if (reservaAberta()) atualizar(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (reservaAberta()) atualizar(); });
 })();

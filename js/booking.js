@@ -76,7 +76,11 @@
 
   /* ---------------- disponibilidade ---------------- */
   const loadStored = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { return []; } };
-  const allBookings = () => [...(C.bloqueios || []), ...(window.PMOcupacao?.lista || []), ...loadStored().filter((r) => r.status !== "cancelada")];
+  // As reservas guardadas neste navegador só contam se as datas do servidor não carregaram (sem
+  // internet). Com elas carregadas, o servidor manda: uma reserva cancelada no painel libera o
+  // quarto também para quem a fez neste aparelho.
+  const allBookings = () => [...(C.bloqueios || []), ...(window.PMOcupacao?.lista || []),
+    ...(window.PMOcupacao?.carregado ? [] : loadStored().filter((r) => r.status !== "cancelada"))];
 
   function unitsFree(roomId, dk) {
     const room = roomById(roomId);
@@ -752,6 +756,23 @@
     state.mpForm = null; state.mpPix = null; state.mpSituacao = sit;
     go(5);
   }
+  /* O hóspede desistiu na tela de pagamento (voltou, fechou a reserva ou a página): avisa o
+     servidor para liberar o quarto na hora, sem esperar o checkout vencer. Pix já gerado só é
+     cancelado quando ele toca em voltar na tela do Pix (ao fechar, pode estar pagando no banco). */
+  let indoParaMP = false;
+  function liberarQuarto({ desistirPix = false, saindo = false } = {}) {
+    const r = state.reserva;
+    if (!MP || !r?.codigo || !r.hospede?.email) return;
+    const corpo = JSON.stringify({ codigo: r.codigo, email: r.hospede.email, desistirPix });
+    const url = urlServidor("liberar");
+    try {
+      if (saindo && navigator.sendBeacon && navigator.sendBeacon(url, corpo)) return;
+      fetch(url, { method: "POST", body: corpo, keepalive: true }).catch(() => {}); // texto puro: sem pré-consulta CORS
+    } catch {}
+  }
+  const naTelaDoFormulario = () => state.step === 4 && state.mpForm && !state.mpPix;
+  window.addEventListener("pagehide", () => { if (naTelaDoFormulario() && !indoParaMP && !modal().hidden) liberarQuarto({ saindo: true }); });
+
   // para os testes automáticos do site
   window.__PMPagamento = { enviarPagamento: (fd) => enviarPagamento(fd) };
 
@@ -1020,9 +1041,9 @@
           );
           return;
         }
-        if (e.target.closest("[data-mp-pagina]")) { try { localStorage.setItem(MP_KEY, JSON.stringify({ r: state.reserva, corpo: state.mpCorpo })); } catch {} return; }
-        if (e.target.closest("[data-pix-voltar]")) { e.preventDefault(); desmontarBrick(); state.mpPix = null; state.mpForm = null; return render(); }
-        if (e.target.closest("[data-back]")) { clearInterval(timerId); if (state.mpForm) { desmontarBrick(); state.mpForm = null; return render(); } return go(3); }
+        if (e.target.closest("[data-mp-pagina]")) { indoParaMP = true; try { localStorage.setItem(MP_KEY, JSON.stringify({ r: state.reserva, corpo: state.mpCorpo })); } catch {} return; }
+        if (e.target.closest("[data-pix-voltar]")) { e.preventDefault(); liberarQuarto({ desistirPix: true }); desmontarBrick(); state.mpPix = null; state.mpForm = null; return render(); }
+        if (e.target.closest("[data-back]")) { clearInterval(timerId); if (state.mpForm) { if (!state.mpPix) liberarQuarto(); desmontarBrick(); state.mpForm = null; return render(); } return go(3); }
         if (e.target.closest("[data-finish]")) finish();
     } },
     5: { click(e) {
@@ -1055,6 +1076,8 @@
     modal().hidden = true;
     document.body.classList.remove("lock");
     clearInterval(timerId);
+    // fechou na tela de pagamento sem gerar Pix: libera o quarto; ao reabrir, escolhe a forma de novo
+    if (naTelaDoFormulario()) { liberarQuarto(); state.mpForm = null; }
     desmontarBrick();
     if (state.step === 5) state = fresh();
     lastFocus?.focus?.();
