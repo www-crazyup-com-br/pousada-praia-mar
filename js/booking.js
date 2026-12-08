@@ -585,6 +585,29 @@
         <span class="mp-selo">🔒 Pagamento seguro · Mercado Pago</span>
       </div>`;
   }
+  /* Pix: ao escolher, o formulário cresce para baixo e o botão "Pagar" fica fora da tela
+     (o hóspede achava que não dava para continuar). Rola só o necessário para mostrar o botão.
+     Nos cartões não rola: o formulário é alto e o campo do número sairia da tela. */
+  function mostrarBotaoNoPix() {
+    const box = $("#mpBrick");
+    if (!box || box.dataset.pix) return;
+    box.dataset.pix = "1";
+    box.addEventListener("click", (e) => {
+      let el = e.target, pix = false;
+      for (let i = 0; i < 6 && el && el !== box; i++, el = el.parentElement) {
+        const t = el.textContent || "";
+        if (t.length < 60 && /\bPix\b/i.test(t)) { pix = true; break; }
+      }
+      if (!pix) return;
+      // a parte do Pix abre com animação: acompanha o crescimento por um instante
+      // ("nearest": se o botão já está à vista, na janela e na área de rolagem da reserva, não mexe)
+      const mostrar = () => box.querySelector('button[type="submit"]')?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      let t = setTimeout(mostrar, 300);
+      const ro = window.ResizeObserver ? new ResizeObserver(() => { clearTimeout(t); t = setTimeout(mostrar, 150); }) : null;
+      ro?.observe(box);
+      setTimeout(() => ro?.disconnect(), 1500);
+    }, true); // captura: o formulário do Mercado Pago interrompe o clique antes de ele subir
+  }
   async function montarBrick() {
     const f = state.mpForm, r = state.reserva;
     if (!f || brick || !$("#mpBrick")) return;
@@ -627,7 +650,7 @@
           },
         },
         callbacks: {
-          onReady: () => { pronto = true; clearTimeout(vigia); $("#mpBrick .mp-carregando")?.remove(); },
+          onReady: () => { pronto = true; clearTimeout(vigia); $("#mpBrick .mp-carregando")?.remove(); mostrarBotaoNoPix(); },
           onSubmit: ({ selectedPaymentMethod, formData }) => {
             // conta Mercado Pago: o próprio formulário leva ao Mercado Pago e o hóspede volta ao site
             if (selectedPaymentMethod === "wallet_purchase" || !formData) return Promise.resolve();

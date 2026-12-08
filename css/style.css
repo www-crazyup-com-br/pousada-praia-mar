@@ -577,6 +577,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .bk-body { display: grid; grid-template-columns: 1fr 340px; flex: 1; min-height: 0; }
 .bk-main { padding: 26px 30px 30px; overflow-y: auto; }
 .bk-summary { background: var(--white); border-left: 1px solid var(--border); padding: 26px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.bk-summary > * { flex-shrink: 0; } /* sem isso, em telas baixas a caixa de check-in/check-out era espremida até sumir */
 .bk-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; margin: 0 0 4px; color: var(--anil-ink); }
 .bk-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
 .bk-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
