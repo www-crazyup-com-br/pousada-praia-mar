@@ -157,7 +157,7 @@ window.PM_CONFIG = {
       vista: "",
       preco: 125,
       unidades: 1,
-      comodidades: ["1 cama de casal", "1 cama de solteiro", "Wi-Fi", "Café da manhã"],
+      comodidades: ["1 cama de casal", "1 cama de solteiro", "Ar-condicionado", "Wi-Fi", "Café da manhã"],
     },
     {
       id: "angoro",
