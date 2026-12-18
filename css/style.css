@@ -316,7 +316,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .nav.scrolled { background: rgba(247, 239, 225, .94); backdrop-filter: blur(14px); padding: 10px 0; box-shadow: 0 1px 0 var(--border); }
 .nav__inner { display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-.brand__mark { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.25); background: #000; }
+.brand__mark { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.25); background: #eec58a; }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name { font-family: var(--font-display); font-style: italic; font-size: 22px; font-weight: 500; }
 .brand__sub { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: .78; margin-top: 4px; }
