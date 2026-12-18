@@ -13,7 +13,7 @@ window.PM_CONFIG = {
     whatsapp: "5573991502165",          // só números, com DDI 55 + DDD (confirme se é WhatsApp)
     telefoneExibicao: "(73) 99150-2165",
     email: "praiamarpousadacaraiva@hotmail.com",
-    instagram: "",                       // sem @ — vazio esconde o link
+    instagram: "pousadapraiamarcaraiva",                       // sem @ — vazio esconde o link
     /* Localização (Google Maps) */
     mapaLink: "https://maps.google.com/?cid=456902039530879537&entry=gps&g_st=ac",
     mapaLat: -16.810558,
