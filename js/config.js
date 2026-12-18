@@ -269,6 +269,8 @@ window.PM_CONFIG = {
     { nome: "Janeiro", inicio: "2027-01-09", fim: "2027-02-03", preco: 200, minPagantes: 2, cancelamentoDias: 3 },
     // Carnaval (noites de 04 a 09/02, saída dia 10): R$ 1.000 o casal (500 por pessoa, mínimo de 2), + R$ 500 a partir da 3ª pessoa
     { nome: "Carnaval", inicio: "2027-02-04", fim: "2027-02-09", preco: 500, minPagantes: 2, minNoites: 3, cancelamentoDias: 3 },
+    // Réveillon 2027/28 (noites de 27/12 a 08/01, saída até 09/01): R$ 2.600 o casal (1.300 por pessoa), igual ao de 2026/27
+    { nome: "Réveillon 2027/28", inicio: "2027-12-27", fim: "2028-01-08", preco: 1300, minNoites: 3, cancelamentoDias: 3 },
   ],
   minNoitesPadrao: 1,
 
