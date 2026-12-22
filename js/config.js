@@ -247,7 +247,7 @@ window.PM_CONFIG = {
 
   /* Crianças com até esta idade (inclusive) NÃO pagam diária.
      Elas continuam contando na capacidade do quarto (ocupam cama).       */
-  criancaGratisAte: 10,
+  criancaGratisAte: 9,
 
   /* Prazo para cancelar com devolução integral, contado da confirmação do
      pagamento. Datas especiais usam cancelamentoDias da temporada.        */

@@ -9,7 +9,7 @@
   const MP = C.mercadoPago?.funcaoUrl ? C.mercadoPago : null; // pagamento pelo Mercado Pago
   const MP_KEY = "pm_mp_pendente"; // reserva que foi para o checkout do Mercado Pago
   const MAX_NIGHTS = 30;
-  const KID_AGE = C.criancaGratisAte ?? 10; // crianças até essa idade não pagam
+  const KID_AGE = C.criancaGratisAte ?? 9; // crianças até essa idade não pagam
   const MAX_GUESTS = Math.max(...C.quartos.map((q) => q.capacidade));
 
   /* ---------------- utilidades ---------------- */
@@ -310,7 +310,7 @@
           <select id="g-ocasiao" name="ocasiao">
             ${["Nenhuma", "Lua de mel", "Aniversário", "Aniversário de casamento", "Férias em família", "Trabalho remoto"].map((o) => `<option ${h.ocasiao === o ? "selected" : ""}>${o}</option>`).join("")}
           </select></div>
-        <div class="field field--full"><label for="g-obs">Observações</label><textarea id="g-obs" name="obs" placeholder="Restrição alimentar, berço, horário do voo…">${v("obs")}</textarea></div>
+        <div class="field field--full"><label for="g-obs">Observações</label><textarea id="g-obs" name="obs" placeholder="Restrição alimentar, horário do voo…">${v("obs")}</textarea></div>
         <label class="check-line"><input type="checkbox" id="g-aceite" ${h.aceite ? "checked" : ""} /> <span>Li e aceito as <a href="#" data-open-policy>políticas de reserva e cancelamento</a>. *</span></label>
       </form>
       <p class="bk-error" id="bkErr"></p>
