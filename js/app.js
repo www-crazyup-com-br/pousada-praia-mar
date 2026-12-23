@@ -25,7 +25,8 @@
   const regraEspecial = datasEspeciais.length
     ? `${datasEspeciais.map((t) => `${t.nome} (${dataCurta(t.inicio)} a ${dataCurta(t.fim)})`).join(", ").replace(/, (?=[^,]*$)/, " e ")}: cancelamento gratuito em até ${prazoEspecial} dias após a confirmação do pagamento; depois disso, a pousada retém ${retencao}% do valor pago.`
     : "";
-  const regraMinimo = (C.temporadas || []).filter((t) => t.minNoites > 1).map((t) => `${t.nome}: estadia mínima de ${t.minNoites} diárias.`).join(" ");
+  const regraMinimo = (C.temporadas || []).filter((t) => t.minNoites > 1).map((t) => `${t.nome}: estadia mínima de ${t.minNoites} diárias.`).join(" ")
+    + (C.venderSobras ? " Noites que sobram entre duas reservas podem ser reservadas à parte, quando aparecem no calendário." : "");
   // tarifa dos quartos: valor mínimo (1 ou 2 pessoas) + valor por pessoa adicional
   const MIN_PAG = C.minPagantes || 1;
   const NOVA = C.novaTarifa?.inicio ? C.novaTarifa : null;

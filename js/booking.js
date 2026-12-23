@@ -92,6 +92,34 @@
     return true;
   }
   const anyFree = (d) => C.quartos.some((q) => unitsFree(q.id, key(d)) > 0);
+  /* noites que sobraram: o quarto está livre por menos noites seguidas do que a estadia mínima.
+     Nesse caso o mínimo passa a ser a sobra inteira (mesma regra no servidor: minimoDoQuarto) */
+  function gapAround(roomId, ci, co, min) {
+    let a = ci, b = co;
+    while (a > today() && nightsBetween(a, b) < min && unitsFree(roomId, key(addDays(a, -1))) > 0) a = addDays(a, -1);
+    while (nightsBetween(a, b) < min && unitsFree(roomId, key(b)) > 0) b = addDays(b, 1);
+    return { a, b, n: nightsBetween(a, b) };
+  }
+  function roomMin(roomId, ci, co) {
+    const { min } = minNightsFor(ci, co);
+    if (!C.venderSobras || nightsBetween(ci, co) >= min) return min;
+    return Math.min(min, gapAround(roomId, ci, co, min).n);
+  }
+  const stayOk = (q, ci, co) => rangeFree(q.id, ci, co) && nightsBetween(ci, co) >= roomMin(q.id, ci, co);
+  // sobras que começam entre duas datas, para mostrar embaixo do calendário
+  function gapsBetween(from, to) {
+    const out = [];
+    if (!C.venderSobras || !window.PMOcupacao?.carregado) return out;
+    for (const q of C.quartos) {
+      for (let d = new Date(Math.max(from, today())); d < to; d = addDays(d, 1)) {
+        const min = seasonOf(d)?.minNoites || 1;
+        if (min < 2 || unitsFree(q.id, key(d)) <= 0) continue;
+        const g = gapAround(q.id, d, addDays(d, 1), min);
+        if (g.n < min) { out.push({ q, a: g.a, b: g.b, n: g.n }); d = g.b; }
+      }
+    }
+    return out.sort((x, y) => x.a - y.a || x.n - y.n);
+  }
   const cheapest = (d) => Math.min(...C.quartos.filter((q) => unitsFree(q.id, key(d)) > 0).map((q) => nightRate(q, d)));
 
   /* ---------------- cálculo do total ---------------- */
@@ -199,6 +227,14 @@
     return `<div class="cal__month"><h4>${title}</h4><div class="cal__grid">${dows}${cells}</div></div>`;
   }
 
+  const addMonths = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, 1);
+  function gapsHTML(from, to) {
+    const list = gapsBetween(from, to);
+    if (!list.length) return "";
+    const btns = list.map((g) => `<button type="button" class="btn btn--line" data-gap="${key(g.a)}|${key(g.b)}">${ddmm(g.a)} a ${ddmm(g.b)} · ${g.n} noite${g.n > 1 ? "s" : ""} · ${esc(g.q.nome)}</button>`).join("");
+    return `<div class="cal-gaps"><b>Últimas noites avulsas</b><span>Sem estadia mínima, só nestas datas:</span><div>${btns}</div></div>`;
+  }
+
   function stepDates() {
     const m1 = state.calMonth;
     const m2 = new Date(m1.getFullYear(), m1.getMonth() + 1, 1);
@@ -221,6 +257,7 @@
         <span><i style="background:#e9e0cf"></i>Riscado = lotado</span>
         ${LIMITE && !NOVA ? `<span>“—” = valores ainda não abertos: <a href="${waLink("Olá! Gostaria de consultar valores e disponibilidade para datas que ainda não aparecem no site.")}" target="_blank" rel="noopener">consulte no WhatsApp</a></span>` : ""}
       </div>
+      ${gapsHTML(m1, addMonths(m1, 2))}
       <div class="guests">
         <div class="guest-box"><div><b>Adultos</b><span>${KID_AGE + 1} anos ou mais</span></div>
           <div class="stepper"><button type="button" data-g="adultos" data-d="-1" ${state.adultos <= 1 ? "disabled" : ""}>−</button><output>${state.adultos}</output><button type="button" data-g="adultos" data-d="1" ${state.adultos + state.criancas >= MAX_GUESTS ? "disabled" : ""}>+</button></div></div>
@@ -245,7 +282,7 @@
       return `O valor da noite de ${ddmm(semPreco)} ainda não está aberto no site. <a href="${waLink(msg)}" target="_blank" rel="noopener">Consulte essas datas no WhatsApp</a> — respondemos rapidinho.`;
     }
     const { min, why } = minNightsFor(state.checkin, state.checkout);
-    if (n < min) return `Nesse período${why ? ` (${why})` : ""} a estadia mínima é de ${min} noites.`;
+    if (n < min && !C.quartos.some((q) => stayOk(q, state.checkin, state.checkout))) return `Nesse período${why ? ` (${why})` : ""} a estadia mínima é de ${min} noites.`;
     return null;
   }
 
@@ -264,8 +301,9 @@
       const cap = q.capacidade >= pessoas;
       const free = rangeFree(q.id, state.checkin, state.checkout);
       const qq = quote({ ...state, quartoId: q.id, extras: new Set(), pagamento: "pix-sinal" });
-      const ok = cap && free;
-      const badge = !free ? `<span class="badge badge--warn">Esgotado nessas datas</span>` : !cap ? `<span class="badge badge--warn">Acomoda até ${q.capacidade} pessoas</span>` : `<span class="badge">✓ Disponível · café da manhã incluso</span>`;
+      const minimo = free ? roomMin(q.id, state.checkin, state.checkout) : 1;
+      const ok = cap && free && n >= minimo;
+      const badge = free && n < minimo ? `<span class="badge badge--warn">Mínimo de ${minimo} noites neste quarto</span>` : !free ? `<span class="badge badge--warn">Esgotado nessas datas</span>` : !cap ? `<span class="badge badge--warn">Acomoda até ${q.capacidade} pessoas</span>` : `<span class="badge">✓ Disponível · café da manhã incluso</span>`;
       return `
         <button type="button" class="pick-room ${state.quartoId === q.id ? "on" : ""}" data-room="${q.id}" ${ok ? "" : "disabled"}>
           <img src="${q.img.replace(/\.jpe?g$/i, "-sm.jpg")}" alt="${esc(q.nome)}" decoding="async" onerror="this.onerror=null;this.src='${q.img}'" />
@@ -273,7 +311,7 @@
           <div class="pick-room__price"><b>${brl(qq.diarias)}</b><span>${n} noite${n > 1 ? "s" : ""} · ${state.adultos} adulto${state.adultos > 1 ? "s" : ""}${state.criancas ? ` + ${state.criancas} criança${state.criancas > 1 ? "s" : ""} grátis` : ""}<br/>${rateLabel(qq)}</span></div>
         </button>`;
     }).join("");
-    const none = C.quartos.every((q) => !(q.capacidade >= pessoas && rangeFree(q.id, state.checkin, state.checkout)));
+    const none = C.quartos.every((q) => !(q.capacidade >= pessoas && stayOk(q, state.checkin, state.checkout)));
     return `
       <p class="bk-title">Escolha o seu cantinho</p>
       <p class="bk-sub">${fmtShort(state.checkin)} → ${fmtShort(state.checkout)} · ${n} noite${n > 1 ? "s" : ""} · ${pessoas} hóspede${pessoas > 1 ? "s" : ""}</p>
@@ -490,7 +528,7 @@
     if (state.step !== 4) return;
     const q = quote();
     // checa de novo a disponibilidade (pode ter mudado)
-    if (!rangeFree(state.quartoId, state.checkin, state.checkout)) {
+    if (!stayOk(roomById(state.quartoId), state.checkin, state.checkout)) {
       $("#bkErr").textContent = "Ops! Esse quarto acabou de ser reservado nessas datas. Volte e escolha outro.";
       return;
     }
@@ -1002,6 +1040,8 @@
           render();
           return;
         }
+        const gap = e.target.closest("[data-gap]");
+        if (gap) { [state.checkin, state.checkout] = gap.dataset.gap.split("|").map(parse); state.quartoId = null; render(); return; }
         const cal = e.target.closest("[data-cal]");
         if (cal) { const m = state.calMonth; state.calMonth = new Date(m.getFullYear(), m.getMonth() + +cal.dataset.cal, 1); render(); return; }
         const g = e.target.closest("[data-g]");

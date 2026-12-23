@@ -273,6 +273,10 @@ window.PM_CONFIG = {
     { nome: "Réveillon 2027/28", inicio: "2027-12-27", fim: "2028-01-08", preco: 1300, minNoites: 3, cancelamentoDias: 3 },
   ],
   minNoitesPadrao: 1,
+  /* true = noites que sobram entre duas reservas, em número menor que a estadia mínima,
+     podem ser reservadas (todas juntas, sem deixar outra sobra). false = nunca vende.
+     O servidor de pagamentos segue esta mesma opção. */
+  venderSobras: true,
 
   /* Datas já ocupadas (reservas feitas por fora: Booking, Airbnb, telefone)
      { quarto: "baixu", inicio: "2026-12-27", fim: "2027-01-02" }
