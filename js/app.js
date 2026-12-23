@@ -205,12 +205,12 @@
     lastFocus = document.activeElement;
     el.hidden = false;
     document.body.classList.add("lock");
-    setTimeout(() => $(".modal__close, [data-close]", el)?.focus(), 30);
+    setTimeout(() => $(".modal__close, [data-close]", el)?.focus({ preventScroll: true }), 30);
   }
   function closeModal(el) {
     el.hidden = true;
     if (!$$(".modal, .lightbox").some((m) => !m.hidden)) document.body.classList.remove("lock");
-    lastFocus?.focus?.();
+    lastFocus?.focus?.({ preventScroll: true }); // sem rolar: no celular a página pulava para outro lugar ao fechar
   }
   $$("#roomModal, #policyModal").forEach((m) => m.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeModal(m); }));
 

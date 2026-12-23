@@ -150,6 +150,7 @@
 
   /* ---------------- render principal ---------------- */
   const modal = () => $("#booking");
+  let telaAtual = ""; // tela desenhada por último (passo + parte do pagamento)
   function render() {
     $$("#bkSteps li").forEach((li) => {
       const s = +li.dataset.s;
@@ -157,10 +158,15 @@
       li.classList.toggle("done", s < state.step);
     });
     const main = $("#bkMain");
+    // mesma tela (escolheu um dia, mudou os hóspedes, trocou de quarto...): fica onde o hóspede estava.
+    // Antes voltava sempre ao topo, e no celular, onde a tela é comprida, ele perdia o lugar.
+    const tela = [state.step, !!state.mpForm, !!state.mpPix].join();
+    const posicao = tela === telaAtual ? main.scrollTop : 0;
+    telaAtual = tela;
     if (brick) desmontarBrick(false); // fecha o formulário anterior antes de redesenhar
     main.innerHTML = [null, stepDates, stepRoom, stepGuest, stepPay, stepDone][state.step]();
-    main.scrollTop = 0;
     renderSummary();
+    main.scrollTop = posicao;
     if (state.step === 4 && state.mpForm && !state.mpPix) montarBrick();
   }
 
@@ -965,6 +971,7 @@
   /* ---------------- navegação ---------------- */
   function go(step) {
     state.step = step;
+    telaAtual = ""; // passo novo começa do topo
     render();
     if (step === 4) startTimer();
     if (window.matchMedia("(max-width: 900px)").matches) $("#bkSummary").classList.add("collapsed");
@@ -999,7 +1006,7 @@
         if (cal) { const m = state.calMonth; state.calMonth = new Date(m.getFullYear(), m.getMonth() + +cal.dataset.cal, 1); render(); return; }
         const g = e.target.closest("[data-g]");
         if (g) { state[g.dataset.g] += +g.dataset.d; render(); return; }
-        if (e.target.closest("[data-clear]")) { state.checkin = state.checkout = null; state.quartoId = null; render(); return; }
+        if (e.target.closest("[data-clear]")) { state.checkin = state.checkout = null; state.quartoId = null; go(1); return; }
         if (e.target.closest("[data-next]")) {
           const err = validateDates();
           if (err) { $("#bkErr").innerHTML = err; return; }
@@ -1069,7 +1076,7 @@
     modal().hidden = false;
     document.body.classList.add("lock");
     go(step);
-    setTimeout(() => $(".modal__panel--booking .modal__close")?.focus(), 50);
+    setTimeout(() => $(".modal__panel--booking .modal__close")?.focus({ preventScroll: true }), 50);
   }
   function close(force) {
     if (!force && state.step >= 3 && state.step <= 4 && !confirm("Sair da reserva? Os dados preenchidos continuam guardados até você fechar a página.")) return;
@@ -1080,7 +1087,7 @@
     if (naTelaDoFormulario()) { liberarQuarto(); state.mpForm = null; }
     desmontarBrick();
     if (state.step === 5) state = fresh();
-    lastFocus?.focus?.();
+    lastFocus?.focus?.({ preventScroll: true }); // sem rolar: no celular a página pulava para outro lugar ao fechar
   }
 
   // datas ocupadas do painel chegaram: redesenha o calendário / lista de quartos se estiverem na tela

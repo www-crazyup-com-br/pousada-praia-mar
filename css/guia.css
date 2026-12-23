@@ -236,7 +236,7 @@ img { max-width: 100%; height: auto; display: block; }
 .guia-btn:hover { background: #e79a26; }
 .guia-btn--grande { padding: 14px 28px; font-size: 16px; }
 
-.guia { width: min(760px, 100% - 40px); margin: 0 auto; padding: 28px 0 64px; }
+.guia { overflow-wrap: break-word; width: min(760px, 100% - 40px); margin: 0 auto; padding: 28px 0 64px; }
 .guia__trilha { font-size: 14px; color: var(--muted); margin-bottom: 26px; }
 .guia__eyebrow { margin: 0 0 8px; color: var(--coral-dark); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .guia h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 6vw, 48px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 10px; color: var(--anil-deep); }

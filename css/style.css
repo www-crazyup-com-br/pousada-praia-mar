@@ -249,6 +249,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+main { overflow-x: clip; } /* a faixa inclinada passava da tela e o celular deixava arrastar a página para o lado */
 body.lock { overflow: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -484,7 +485,7 @@ input, select, textarea { font: inherit; color: inherit; }
 /* Depoimentos */
 .reviews { background: linear-gradient(160deg, var(--anil) 0%, var(--anil-deep) 70%); }
 .reviews__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.review { padding: 28px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--areia); display: flex; flex-direction: column; gap: 18px; position: relative; }
+.review { margin: 0; padding: 28px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--areia); display: flex; flex-direction: column; gap: 18px; position: relative; }
 .review__stars { color: var(--sol); letter-spacing: 3px; }
 .review blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 1.6; color: rgba(255,248,235,.9); }
 .review footer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
@@ -810,6 +811,8 @@ input, select, textarea { font: inherit; color: inherit; }
   .exp__collage { grid-template-rows: 180px 180px; }
   .gallery__grid { grid-auto-rows: 150px; }
   .form, .guests { grid-template-columns: 1fr; }
+  .bk-nav { flex-wrap: wrap; } /* os dois botões não cabiam lado a lado e a tela da reserva rolava para o lado */
+  .bk-nav .btn { flex: 1 1 auto; }
   .amen { grid-template-columns: 1fr; }
   .modal__panel--narrow { padding: 28px 22px; }
   .footer__grid { grid-template-columns: 1fr; }
